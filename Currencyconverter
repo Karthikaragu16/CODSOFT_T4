@@ -1,0 +1,53 @@
+package Task_04;
+
+import java.util.Scanner;
+
+public class Currency_converter{
+    public static void main(String[] args) {
+
+       
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.println("Currency Converter");
+        System.out.println("Available Currencies: USD, INR, EUR, GBP");
+
+        
+        System.out.print("Enter Base Currency: ");
+        String base = scanner.next().toUpperCase();
+
+        System.out.print("Enter Target Currency: ");
+        String target = scanner.next().toUpperCase();
+
+       
+        System.out.print("Enter Amount: ");
+        double amount = scanner.nextDouble();
+
+       
+        double rate = getRate(base, target);
+        double convertedAmount = amount * rate;
+
+        
+        System.out.println("Converted Amount: "
+                + String.format("%.2f", convertedAmount)
+                + " " + target);
+
+        scanner.close();
+    }
+    
+    public static double getRate(String base, String target) {
+
+        if (base.equals("USD") && target.equals("INR")) return 83.0;
+        if (base.equals("INR") && target.equals("USD")) return 0.012;
+
+        if (base.equals("USD") && target.equals("EUR")) return 0.92;
+        if (base.equals("EUR") && target.equals("USD")) return 1.09;
+
+        if (base.equals("USD") && target.equals("GBP")) return 0.79;
+        if (base.equals("GBP") && target.equals("USD")) return 1.27;
+
+        if (base.equals(target)) return 1.0;
+
+        System.out.println("Invalid currency conversion!");
+        return 0.0;
+    }
+}
